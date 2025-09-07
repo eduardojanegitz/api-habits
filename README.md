@@ -1,98 +1,109 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚀 Habits API — Gerencie Hábitos e Produtividade
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+[![Node.js](https://img.shields.io/badge/Node.js-20.x-green?logo=node.js)](https://nodejs.org/)  
+[![NestJS](https://img.shields.io/badge/NestJS-Framework-red?logo=nestjs)](https://nestjs.com/)  
+[![Prisma](https://img.shields.io/badge/Prisma-ORM-blue?logo=prisma)](https://www.prisma.io/)  
+[![PostgreSQL](https://img.shields.io/badge/Postgres-Database-blue?logo=postgresql)](https://www.postgresql.org/)  
+[![Redis](https://img.shields.io/badge/Redis-Cache-red?logo=redis)](https://redis.io/)  
+[![Docker](https://img.shields.io/badge/Docker-Ready-blue?logo=docker)](https://www.docker.com/)  
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Uma API moderna para gerenciamento de hábitos e check-ins diários, construída com **NestJS + Prisma + PostgreSQL + Redis**.  
+O projeto foi arquitetado para demonstrar **boas práticas de desenvolvimento backend**, **segurança**, **observabilidade** e **escalabilidade**.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## ✨ Principais Features
+- **Autenticação JWT + Refresh Tokens** com suporte a **RBAC** (roles).
+- **CRUD de hábitos e check-ins** com estatísticas de streaks.
+- **Fila de jobs (Bull + Redis)** para lembretes assíncronos.
+- **Documentação automática** com Swagger (OpenAPI).
+- **Métricas Prometheus** e endpoint de **healthcheck**.
+- **Rate limiting global** para proteção contra abuso.
+- **Infra containerizada** com Docker (Postgres, Redis, Mailhog).
+- **CI/CD com GitHub Actions** (lint, testes, build, migrations).
+- **Prisma ORM** com migrations + seed inicial.
 
-## Project setup
+---
 
+## ⚙️ Tecnologias
+- **Backend:** NestJS (TypeScript)  
+- **ORM:** Prisma  
+- **Banco de Dados:** PostgreSQL  
+- **Cache & Fila:** Redis + Bull  
+- **Documentação:** Swagger + OpenAPI  
+- **Testes:** Jest + Supertest  
+- **Infra:** Docker & Docker Compose  
+- **CI/CD:** GitHub Actions  
+- **Observabilidade:** Prometheus + Grafana (extensível), Health endpoints  
+
+---
+
+## 🚀 Executando Localmente
+### Pré-requisitos
+- Node.js 20+
+- Docker + Docker Compose
+
+### Passos
 ```bash
-$ npm install
+# Clone o repositório
+git clone https://github.com/eduardojanegitz/api-habits.git
+cd api-habits
+
+# Crie seu .env
+cp .env.example .env
+
+# Suba a infra
+cd docker && docker compose up -d && cd ..
+
+# Gere cliente e rode migrações
+npx prisma generate
+npx prisma migrate dev
+
+# Rode a API
+npm run start:dev
 ```
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ npm run start
+## Endpoints principais
 
-# watch mode
-$ npm run start:dev
+- Swagger UI → http://localhost:3000/docs
+- Healthcheck → http://localhost:3000/health
+- Métricas Prometheus → http://localhost:3000/metrics
+- Mailhog (visualizar e-mails) → http://localhost:8025
 
-# production mode
-$ npm run start:prod
-```
+---
 
-## Run tests
+## 📊 Fluxo básico
 
-```bash
-# unit tests
-$ npm run test
+- POST /api/v1/auth/register → cria usuário
+- POST /api/v1/auth/login → retorna access e refresh token
+- POST /api/v1/habits → cria hábito
+- POST /api/v1/checkins/:habitId → registra check-in
+- GET /api/v1/stats/streak/:habitId → mostra streak atual
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
-```
+## ✅ Qualidade e Boas Práticas
 
-## Deployment
+- Arquitetura limpa (módulos bem definidos).
+- Validações com class-validator.
+- Guards e decorators para autenticação e autorização.
+- Rate limiting nativo do NestJS.
+- Seed inicial para demo rápida (npm run prisma:seed).
+- Testes automatizados (unitários + e2e).
+- CI/CD com pipeline configurado.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+---
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## 🔮 Possíveis Extensões
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+- Suporte a GraphQL além de REST.
+- Webhooks para notificações externas.
+- Multi-tenant (usuários por grupo/empresa).
+- OpenTelemetry para tracing distribuído.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 🧑‍💻 Autor
+Desenvolvido por *Eduardo Alves* — Fullstack Developer & Software Architect
